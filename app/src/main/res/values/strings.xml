@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FareWise</string>
+    <string name="accessibility_description">FareWise reads the ride offer shown in Rapido Captain to work out your net profit and trip time, and shows a small card over the top of the screen. It only reads. It never taps, accepts or declines anything, and it listens to no other app.</string>
+    <string name="control_description">Optional voice control. When you switch it on in FareWise, it can open apps, go home or back, scroll, tap a button you name and type into a text box, but only after you say the FareWise wake word and a command out loud. It never acts on text it reads on the screen. Payments, sending, deleting and anything in banking or settings apps wait for you to say yes, and it never types into password, PIN or OTP fields. You can turn it off any time in FareWise or in Accessibility settings.</string>
+    <string name="control_label">FareWise phone control</string>
+</resources>

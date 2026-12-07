@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+.idea/
+work/
+# Speech model is downloaded by scripts/get-model.ps1
+app/src/main/assets/model-en-in/

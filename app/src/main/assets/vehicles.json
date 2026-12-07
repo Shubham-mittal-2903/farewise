@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "fetched": "2026-11-27",
+    "note": "Starter presets for the engine. Mileage values are published or reported figures and MUST be confirmed by each driver (full-tank method). 'default_mileage' is a deliberately conservative pick between real-world estimates, not a measured value. wear_per_km is an ASSUMPTION of mine (tyres + service), not sourced; let the driver override. Expanded 2026-11-27 with more commuter bikes; see source_notes per entry.",
+    "units": "km per litre (petrol), km per kg (CNG), kWh per km (EV)"
+  },
+  "petrol_two_wheelers": [
+    {
+      "id": "splendor_plus",
+      "name": "Hero Splendor Plus",
+      "claimed": 70,
+      "real_world_range": [
+        60,
+        65
+      ],
+      "default_mileage": 60,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Hero states 70 km/l on E20; other lists 80-83 ARAI; real-world 62-70. Sources disagree."
+    },
+    {
+      "id": "activa_6g",
+      "name": "Honda Activa 6G",
+      "claimed": 47,
+      "real_world_range": [
+        42,
+        47
+      ],
+      "default_mileage": 45,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "ARAI 47 reported; Activa 125 real world 42-45."
+    },
+    {
+      "id": "jupiter",
+      "name": "TVS Jupiter",
+      "claimed": 52.8,
+      "real_world_range": [
+        48,
+        57
+      ],
+      "default_mileage": 48,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Listing sites; low confidence."
+    },
+    {
+      "id": "shine",
+      "name": "Honda Shine (125)",
+      "claimed": null,
+      "real_world_range": [
+        55,
+        65
+      ],
+      "default_mileage": 55,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Sources conflict (55-60 vs ~65 owner reported)."
+    },
+    {
+      "id": "platina",
+      "name": "Bajaj Platina 100",
+      "claimed": null,
+      "real_world_range": null,
+      "default_mileage": 60,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Only one weak source (70-75). default_mileage 60 is my assumption. VALIDATE."
+    },
+    {
+      "id": "tvs_radeon",
+      "name": "TVS Radeon",
+      "claimed": 73.7,
+      "real_world_range": [
+        60,
+        65
+      ],
+      "default_mileage": 62,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "ARAI 73.68 on most listings (older: 68.6); owners 60-65 (BikeWale, Team-BHP)."
+    },
+    {
+      "id": "hf_deluxe",
+      "name": "Hero HF Deluxe",
+      "claimed": 70,
+      "real_world_range": [
+        60,
+        70
+      ],
+      "default_mileage": 62,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Claimed 68-72 depending on source; tests/owners 60-70."
+    },
+    {
+      "id": "glamour",
+      "name": "Hero Glamour",
+      "claimed": 65,
+      "real_world_range": null,
+      "default_mileage": 55,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Hero page 65 claimed; no real-world figure found, 85% rule."
+    },
+    {
+      "id": "super_splendor",
+      "name": "Hero Super Splendor",
+      "claimed": 68,
+      "real_world_range": null,
+      "default_mileage": 58,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Hero page 68 claimed; no real-world figure found, 85% rule."
+    },
+    {
+      "id": "passion_plus",
+      "name": "Hero Passion Plus",
+      "claimed": 63,
+      "real_world_range": null,
+      "default_mileage": 54,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Hero page inconsistent (NA vs 63); 85% rule."
+    },
+    {
+      "id": "platina_100",
+      "name": "Bajaj Platina 100",
+      "claimed": 72,
+      "real_world_range": null,
+      "default_mileage": 60,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "Claimed 70-75 across sources; no real-world test found. VALIDATE."
+    },
+    {
+      "id": "star_city_plus",
+      "name": "TVS Star City Plus",
+      "claimed": 70,
+      "real_world_range": null,
+      "default_mileage": 58,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "BikeWale 70; 85% rule."
+    },
+    {
+      "id": "sp_125",
+      "name": "Honda SP 125",
+      "claimed": 63,
+      "real_world_range": [
+        55,
+        65
+      ],
+      "default_mileage": 56,
+      "wear_per_km_assumed": 0.8,
+      "source_notes": "ARAI 63; city 55-60, highway 63-65."
+    },
+    {
+      "id": "pulsar_150",
+      "name": "Bajaj Pulsar 150",
+      "claimed": null,
+      "real_world_range": [
+        42,
+        45
+      ],
+      "default_mileage": 42,
+      "wear_per_km_assumed": 1.0,
+      "source_notes": "About 45 per two listings; no ARAI figure found."
+    },
+    {
+      "id": "apache_160_4v",
+      "name": "TVS Apache RTR 160 4V",
+      "claimed": 41.4,
+      "real_world_range": [
+        37,
+        42
+      ],
+      "default_mileage": 38,
+      "wear_per_km_assumed": 1.0,
+      "source_notes": "ARAI 41.4; owners 37-42 (Autocar India)."
+    },
+    {
+      "id": "classic_350",
+      "name": "Royal Enfield Classic 350",
+      "claimed": null,
+      "real_world_range": [
+        35,
+        41
+      ],
+      "default_mileage": 35,
+      "wear_per_km_assumed": 1.5,
+      "source_notes": "Roughly 37-41 per sources, not tied to ARAI; conservative pick."
+    }
+  ],
+  "cng": [
+    {
+      "id": "bajaj_re_cng",
+      "name": "Bajaj RE CNG auto",
+      "claimed": 27,
+      "real_world_range": null,
+      "default_mileage": 25,
+      "wear_per_km_assumed": 1.2,
+      "source_notes": "Only a listing-site 'tentative' 27 km/kg; no measured data found. default 25 is my assumption. VALIDATE with auto drivers."
+    },
+    {
+      "id": "wagonr_cng",
+      "name": "Maruti WagonR CNG",
+      "claimed": 33.47,
+      "real_world_range": [
+        22,
+        28
+      ],
+      "default_mileage": 23,
+      "wear_per_km_assumed": 1.5,
+      "source_notes": "22-24 city, 26-28 highway per Spinny guide."
+    },
+    {
+      "id": "dzire_cng",
+      "name": "Maruti Dzire CNG",
+      "claimed": 33.73,
+      "real_world_range": [
+        22,
+        28
+      ],
+      "default_mileage": 23,
+      "wear_per_km_assumed": 1.5,
+      "source_notes": "Real-world range may be copied from WagonR articles; low confidence."
+    },
+    {
+      "id": "tiago_cng",
+      "name": "Tata Tiago CNG",
+      "claimed": 26.49,
+      "real_world_range": [
+        17,
+        33
+      ],
+      "default_mileage": 21,
+      "wear_per_km_assumed": 1.5,
+      "source_notes": "CarWale test: ~17 city, ~33 highway, ~21 combined."
+    }
+  ],
+  "ev": [
+    {
+      "id": "treo",
+      "name": "Mahindra Treo (7.4 kWh)",
+      "kwh_per_km": 0.067,
+      "source_notes": "Derived by me: 7.4 kWh / 110 km real-world listed range. Not independently measured.",
+      "wear_per_km_assumed": 0.5
+    },
+    {
+      "id": "treo_xtra",
+      "name": "Mahindra Treo Xtra (11.77 kWh)",
+      "kwh_per_km": 0.062,
+      "source_notes": "Derived: 11.77 kWh / 190 km listed real-world range.",
+      "wear_per_km_assumed": 0.5
+    },
+    {
+      "id": "tiago_ev",
+      "name": "Tata Tiago EV 24 kWh",
+      "kwh_per_km": 0.129,
+      "source_notes": "Autocar India: 7.77 km/kWh combined (Zigwheels city figure implies ~0.112).",
+      "wear_per_km_assumed": 0.8
+    },
+    {
+      "id": "nexon_ev_45",
+      "name": "Tata Nexon EV 45 kWh",
+      "kwh_per_km": 0.128,
+      "source_notes": "Autocar India: 7.79 km/kWh. 40.5 kWh variant: 6.8 km/kWh = 0.147.",
+      "wear_per_km_assumed": 0.8
+    }
+  ]
+}
