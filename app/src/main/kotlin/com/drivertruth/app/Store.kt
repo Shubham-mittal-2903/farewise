@@ -85,6 +85,13 @@ class Store(private val context: Context) {
         p.edit().putFloat("earnedBase", v.toFloat()).apply()
     }
 
+    /** Rides the driver typed in by hand for this shift. */
+    fun manualRides(): Int = p.getInt("manualRides", 0)
+
+    fun setManualRides(n: Int) {
+        p.edit().putInt("manualRides", n.coerceAtLeast(0)).apply()
+    }
+
     /** Opt-in: keep the text of order screens in a small file on this phone so the parser can be fixed. Off by default. */
     // --- self-learning
     fun learnOn(): Boolean = p.getBoolean("learn", true)

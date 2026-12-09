@@ -19,7 +19,8 @@ A ride-hailing app shows the fare. It does not show what the driver keeps once t
 ## Features
 
 - **Live offer analysis**: an accessibility service limited to Rapido Captain reads up to three orders at once and handles add-on fares such as `₹47 + ₹13`.
-- **Target mode**: set a daily target and working hours; orders are coloured by whether they keep you on pace.
+- **Target mode**: set a daily target and working hours; orders are coloured by whether they keep you on pace. You can also type in rides and money earned outside the app, and they count toward the target.
+- **Where to be, and when**: hour-by-hour demand bars for a weekday and, using your live location, which nearby areas were busy (data typed in from the ride app's Demand Planner, one weekday so far).
 - **Automatic ride log**: detects an accepted ride and adds it to today's earnings, with undo.
 - **Self-learning**: adjusts the Worthy / Not worthy bands from the orders you take and skip, and learns hourly traffic speed from printed pickup times.
 - **Ride meter**: GPS speedometer, trip distance, odometer and a speed-based fuel estimate.
@@ -43,7 +44,7 @@ engine/   Pure Kotlin (JVM). Economics, offer parser, verdicts, target mode,
 app/      Android (Jetpack Compose). Services, overlay, storage, UI.
 ```
 
-Decision logic lives in `engine`, which has no Android dependency and is covered by 81 unit tests.
+Decision logic lives in `engine`, which has no Android dependency and is covered by 91 unit tests.
 
 | Piece | Role |
 |---|---|
@@ -83,6 +84,7 @@ A working prototype, tested on one phone. Not yet validated:
 - The parser has been checked against one real order-screen layout. Rapido can change its screens at any time.
 - Automatic ride logging has not been confirmed on a real accepted ride.
 - Voice commands and phone control have unit tests for parsing and safety rules but have not been tested end to end on a device.
+- Demand data covers one weekday (Wednesday) and one neighbourhood, read by eye from the planner's hexagon map. The planner only shows today's weekday, so other days need to be read on those days.
 - Fuel consumption is an estimate from an assumed speed-efficiency curve, not a measurement.
 - Translations have not been reviewed by native speakers.
 

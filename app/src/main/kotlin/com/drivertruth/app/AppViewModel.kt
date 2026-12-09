@@ -63,13 +63,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun startShift() { shiftStart = System.currentTimeMillis().also { store.setShiftStart(it) } }
 
-    fun endShift() { shiftStart = null; store.setShiftStart(null); store.setEarnedBase(0.0) }
+    fun endShift() { shiftStart = null; store.setShiftStart(null); store.setEarnedBase(0.0); store.setManualRides(0); manualRides = 0 }
 
     /** Starts the day's target: how many hours the driver will work and what they already earned. */
     fun beginShift(target: Double, hours: Double, alreadyEarned: Double) {
         updateSettings(settings.copy(targetNet = target, plannedHours = hours))
         store.setEarnedBase(alreadyEarned)
+        store.setManualRides(0); manualRides = 0
         startShift()
+    }
+
+    /** Rides and money the driver typed in, for what the reader cannot see. */
+    var manualRides by mutableStateOf(store.manualRides()); private set
+    private var manualTick by mutableStateOf(0)
+
+    fun typedEarned(): Double = store.earnedBase().also { if (manualTick < 0) return 0.0 }
+
+    fun addEarned(delta: Double) {
+        store.setEarnedBase((store.earnedBase() + delta).coerceAtLeast(0.0))
+        manualTick++
+    }
+
+    fun addManualRides(d: Int) {
+        manualRides = (manualRides + d).coerceAtLeast(0)
+        store.setManualRides(manualRides)
     }
 
     /** True once the driver chose "Skip target" in this run of the app, so they are not asked again until it restarts. */
@@ -206,7 +223,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun targetState(): TargetState? {
         if (shiftStart == null) return null
-        if (rides.isEmpty() && nowMs < 0) return null // reads `rides` so the UI refreshes when a ride is logged
+        if ((rides.isEmpty() && nowMs < 0) || manualTick < 0) return null // reads `rides` and the typed amount so the UI refreshes
         return TargetCalc.state(store, nowMs)
     }
 

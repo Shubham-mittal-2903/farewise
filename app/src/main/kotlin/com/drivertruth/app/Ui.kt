@@ -599,10 +599,21 @@ private fun LearningCard() {
 
 @Composable
 private fun TodayScreen(vm: AppViewModel, t: Strings) {
-    val s = vm.settings
-    val st = vm.targetState()
     SectionTitle(t.todayTitle, Fw.Cyan)
     Spacer(Modifier.height(12.dp))
+    TargetPart(vm, t)
+    if (vm.targetState() != null) {
+        Spacer(Modifier.height(16.dp))
+        ManualEntryCard(vm)
+    }
+    Spacer(Modifier.height(16.dp))
+    DemandCard()
+}
+
+@Composable
+private fun TargetPart(vm: AppViewModel, t: Strings) {
+    val s = vm.settings
+    val st = vm.targetState()
     if (st == null) {
         Text(t.shiftIdle.format(inr(s.targetNet), s.plannedHours.roundToInt()), fontSize = 16.sp)
         Spacer(Modifier.height(12.dp))

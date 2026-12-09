@@ -25,13 +25,17 @@ data class TargetState(
             else -> Double.POSITIVE_INFINITY
         }
 
-    val currentRate get() = if (hoursWorked > 0) earned / hoursWorked else 0.0
+    /** INR per hour so far. Zero in the first quarter hour: money typed in at the start would otherwise look like a huge rate. */
+    val currentRate get() = if (hoursWorked >= MIN_HOURS_FOR_RATE) earned / hoursWorked else 0.0
 
     /** >1 ahead of pace, <1 behind. Null until there is data on both sides. */
     val pace: Double?
-        get() = if (hoursWorked > 0 && requiredRate > 0 && requiredRate.isFinite()) currentRate / requiredRate else null
+        get() = if (hoursWorked >= MIN_HOURS_FOR_RATE && requiredRate > 0 && requiredRate.isFinite()) currentRate / requiredRate else null
 
     val projected get() = earned + currentRate * hoursRemaining
+
+
+    companion object { const val MIN_HOURS_FOR_RATE = 0.25 }
 
     /** Hours to finish at the current rate, null with no rate yet. */
     val etaHours: Double? get() = if (currentRate > 0) remaining / currentRate else null

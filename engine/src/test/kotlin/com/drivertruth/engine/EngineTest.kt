@@ -165,6 +165,13 @@ class EngineTest {
 
     private val state = TargetState(target = 1000.0, earned = 620.0, hoursWorked = 5.5, hoursRemaining = 3.5)
 
+    @Test fun noPaceInTheFirstQuarterHour() {
+        val early = TargetState(target = 1400.0, earned = 100.0, hoursWorked = 0.03, hoursRemaining = 9.97)
+        near(0.0, early.currentRate)
+        assertNull(early.pace)
+        assertTrue(TargetState(1400.0, 100.0, 0.5, 9.5).pace != null)
+    }
+
     @Test fun targetStateMatchesReport() {
         near(380.0, state.remaining)
         near(108.57, state.requiredRate)
